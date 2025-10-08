@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>All Breeds - Cat Adoption Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  </head>
+  <body>
+    <header class="bg-primary text-white">
+      <nav class="navbar navbar-expand-lg navbar-dark container">
+  <a class="navbar-brand" href="{{ url_for('home') }}">Cat Adoption Hub</a>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('cats_page') }}">Cats</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}#adopt">Adopt</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container my-5">
+      <h1>All Cat Breeds</h1>
+      <p class="text-muted">Sourced from TheCatAPI when available. Showing one image per breed where possible.</p>
+      <div class="row">
+        {% for b in breeds %}
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            {% if b.image %}
+            <img src="{{ b.image }}" class="card-img-top" alt="{{ b.name }}">
+            {% endif %}
+            <div class="card-body">
+              <h5 class="card-title">{{ b.name }}</h5>
+              <p class="card-text small">{{ b.description }}</p>
+              <p class="card-text"><small class="text-muted">Origin: {{ b.origin }} {% if b.temperament %}• Temperament: {{ b.temperament }}{% endif %}</small></p>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </main>
+
+    <footer class="bg-light py-4">
+      <div class="container text-center">
+        
+      </div>
+    </footer>
+  </body>
+</html>

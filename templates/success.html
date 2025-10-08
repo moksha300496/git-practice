@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Submission Received</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  </head>
+  <body>
+    <main class="container text-center my-5">
+      <div class="alert alert-success">
+        <h4 class="alert-heading">Thank you{{ ' ' + name if name else '' }}!</h4>
+        <p>Your interest has been received. We'll contact you at the email you provided.</p>
+        <hr>
+        <a href="{{ url_for('home') }}" class="btn btn-primary">Back to Home</a>
+      </div>
+    </main>
+  </body>
+</html>
